@@ -389,6 +389,7 @@ export async function getCatalogTemplate(id: string) {
 
 export async function ensureCoupons() {
   await CouponModel.updateOne({ code: "WELCOME26" }, { $set: { active: true, percent: 100 } }, { upsert: true });
+  await CouponModel.updateOne({ code: "WELCOME27" }, { $set: { active: true, percent: 100 } }, { upsert: true });
   await CouponModel.updateOne({ code: "ADITYA50" }, { $set: { active: true, percent: 50 } }, { upsert: true });
 }
 

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { ensureAdmin, ensureCatalog } from "../src/application/services.js";
+import { ensureAdmin, ensureCatalog, ensureCoupons } from "../src/application/services.js";
 import { connectDb } from "../src/infrastructure/db.js";
 import { buildServer } from "../src/interfaces/http.js";
 
@@ -11,6 +11,7 @@ function prepare() {
     await connectDb();
     await ensureAdmin();
     await ensureCatalog();
+    await ensureCoupons();
     await app.ready();
   })();
   return ready;

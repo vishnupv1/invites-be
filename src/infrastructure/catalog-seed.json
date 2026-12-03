@@ -3724,13 +3724,20 @@
       "events": ["engagement"],
       "tagline": "Engagement",
       "description": "A courtyard engagement. Guests tap the camera, the window opens, and the evening by the lake follows.",
-      "asks": { "photos": 3, "audio": false, "location": true },
+      "asks": { "photos": 6, "audio": false, "location": true },
       "meta": {
         "names": "couple",
         "ceremony": "The engagement",
         "themes": [{ "id": "lotusengage", "name": "Lotus blush" }],
         "defaultTheme": "lotusengage",
-        "shots": [{ "label": "Our photo" }, { "label": "Our photo" }, { "label": "Our photo" }],
+        "shots": [
+          { "label": "Opening photo" },
+          { "label": "Opening photo" },
+          { "label": "Opening photo" },
+          { "label": "Us, so far" },
+          { "label": "Us, so far" },
+          { "label": "Us, so far" }
+        ],
         "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
         "components": [
           { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },

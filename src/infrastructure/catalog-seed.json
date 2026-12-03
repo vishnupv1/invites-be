@@ -3741,6 +3741,7 @@
         "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
         "components": [
           { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },
+          { "id": "titleart", "label": "Malayalam title", "configurable": true, "fields": [] },
           { "id": "hosts", "label": "Blessing", "configurable": true, "fields": ["hosts"] },
           { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
           { "id": "message", "label": "Welcome", "configurable": true, "fields": ["message"] },

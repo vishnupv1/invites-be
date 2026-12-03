@@ -1,5 +1,5 @@
 {
-  "revision": 20,
+  "revision": 21,
   "events": [
     {
       "id": "marriage",
@@ -3712,6 +3712,62 @@
           "message": "Formal invitation to follow — but please keep these dates free for us.",
           "dress": "",
           "rsvpBy": "2027-09-30"
+        }
+      }
+    },
+    {
+      "id": "lotusengage",
+      "name": "Lotus Engagement",
+      "style": "lotusengage",
+      "price": 199,
+      "free": false,
+      "events": ["engagement"],
+      "tagline": "Engagement",
+      "description": "A courtyard engagement. Guests tap the camera, the window opens, and the evening by the lake follows.",
+      "asks": { "photos": 3, "audio": false, "location": true },
+      "meta": {
+        "names": "couple",
+        "ceremony": "The engagement",
+        "themes": [{ "id": "lotusengage", "name": "Lotus blush" }],
+        "defaultTheme": "lotusengage",
+        "shots": [{ "label": "Our photo" }, { "label": "Our photo" }, { "label": "Our photo" }],
+        "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
+        "components": [
+          { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },
+          { "id": "hosts", "label": "Blessing", "configurable": true, "fields": ["hosts"] },
+          { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
+          { "id": "message", "label": "Welcome", "configurable": true, "fields": ["message"] },
+          { "id": "when", "label": "Engagement day", "configurable": true, "fields": ["date", "time"] },
+          { "id": "ceremony", "label": "The Lotus Courtyard", "configurable": true, "fields": ["venue", "address", "lat", "lng"] },
+          { "id": "gallery", "label": "Photographs", "configurable": true, "fields": ["photos"] },
+          { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
+          { "id": "programme", "label": "The celebration", "configurable": true, "fields": ["lines"] },
+          { "id": "rsvp", "label": "Kindly reply", "configurable": true, "fields": ["rsvpBy"] }
+        ]
+      },
+      "samples": {
+        "engagement": {
+          "event": "engagement",
+          "hostEmail": "",
+          "receptionTime": "",
+          "receptionVenue": "",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "",
+          "lat": "",
+          "lng": "",
+          "lines": "{\"programme\":[{\"kick\":\"18 APR\",\"title\":\"The Engagement\",\"time\":\"5:00 PM onwards\",\"text\":\"The Lotus Courtyard\",\"note\":\"\"}]}",
+          "hosts": "Together with their families",
+          "names": "Aarohi & Vihaan",
+          "title": "A little moment for you",
+          "detail": "",
+          "date": "2027-04-18",
+          "time": "17:00",
+          "venue": "The Lotus Courtyard",
+          "address": "Lake Pichola, Udaipur, Rajasthan",
+          "message": "Join us as we celebrate our engagement by the lake.",
+          "dress": "",
+          "rsvpBy": "2027-03-18"
         }
       }
     },

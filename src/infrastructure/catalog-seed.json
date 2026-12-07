@@ -1,5 +1,5 @@
 {
-  "revision": 21,
+  "revision": 22,
   "events": [
     {
       "id": "marriage",
@@ -67,38 +67,316 @@
   ],
   "templates": [
     {
+      "id": "redthread",
+      "name": "The Red Thread",
+      "style": "redthread",
+      "price": 205,
+      "free": false,
+      "events": [
+        "marriage"
+      ],
+      "tagline": "Wedding",
+      "description": "Pull a red tie and a paper wedding invitation opens onto the day, a countdown, photographs, and a reply.",
+      "asks": {
+        "photos": 3,
+        "audio": false,
+        "location": false
+      },
+      "meta": {
+        "names": "couple",
+        "ceremony": "Ceremony",
+        "reception": "Dinner & dancing",
+        "themes": [
+          {
+            "id": "redthread",
+            "name": "The Red Thread"
+          }
+        ],
+        "defaultTheme": "redthread",
+        "shots": [
+          {
+            "label": "A quiet walk"
+          },
+          {
+            "label": "The two of us"
+          },
+          {
+            "label": "With everyone"
+          }
+        ],
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 10
+        },
+        "components": [
+          {
+            "id": "opening",
+            "label": "The cover",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "line",
+            "label": "Headline",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Cover note",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "hosts",
+            "label": "Families",
+            "configurable": true,
+            "fields": [
+              "hosts"
+            ]
+          },
+          {
+            "id": "detail",
+            "label": "Parents",
+            "configurable": true,
+            "fields": [
+              "detail"
+            ]
+          },
+          {
+            "id": "names",
+            "label": "Couple",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "when",
+            "label": "Wedding day",
+            "configurable": true,
+            "fields": [
+              "date",
+              "time"
+            ]
+          },
+          {
+            "id": "ceremony",
+            "label": "Ceremony",
+            "configurable": true,
+            "fields": [
+              "venue",
+              "address"
+            ]
+          },
+          {
+            "id": "reception",
+            "label": "Dinner & dancing",
+            "configurable": true,
+            "fields": [
+              "receptionTime",
+              "receptionVenue",
+              "receptionAddress"
+            ]
+          },
+          {
+            "id": "programme",
+            "label": "The day",
+            "configurable": true,
+            "fields": [
+              "lines"
+            ]
+          },
+          {
+            "id": "story",
+            "label": "Our story",
+            "configurable": true,
+            "fields": [
+              "lines"
+            ]
+          },
+          {
+            "id": "dress",
+            "label": "Dress code",
+            "configurable": true,
+            "fields": [
+              "dress"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Our moments",
+            "configurable": true,
+            "fields": [
+              "photos"
+            ]
+          },
+          {
+            "id": "countdown",
+            "label": "Countdown",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "rsvp",
+            "label": "Reply",
+            "configurable": true,
+            "fields": [
+              "rsvpBy"
+            ]
+          }
+        ]
+      },
+      "samples": {
+        "marriage": {
+          "event": "marriage",
+          "hostEmail": "",
+          "receptionTime": "18:00",
+          "receptionVenue": "Ashcombe House",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "",
+          "lat": "",
+          "lng": "",
+          "lines": "{\"story\":[{\"year\":\"\",\"title\":\"The allotment\",\"text\":\"We met on a rainy Saturday at a friend's allotment, both holding the wrong end of a hosepipe.\"},{\"year\":\"\",\"title\":\"The years between\",\"text\":\"Coffee turned into dinner, and dinner turned into seven years of long walks, burnt toast and far too many houseplants.\"},{\"year\":\"\",\"title\":\"The apple tree\",\"text\":\"Last spring, under the old apple tree where it all began, James asked and Emma said yes before he had finished the question. We would love you to celebrate with us.\"}],\"programme\":[{\"kick\":\"Please be seated by 13:45\",\"title\":\"Ceremony\",\"time\":\"14:00\",\"text\":\"St Oswald's Chapel\"},{\"kick\":\"Canapés and a string quartet on the terrace\",\"title\":\"Drinks reception\",\"time\":\"15:30\",\"text\":\"Ashcombe House\"},{\"kick\":\"Dinner, speeches and dancing\",\"title\":\"Dinner & dancing\",\"time\":\"18:00\",\"text\":\"Ashcombe House\"}]}",
+          "hosts": "Together with their\nfamilies",
+          "names": "Emma & James",
+          "title": "We're getting\nmarried!",
+          "detail": "Mr & Mrs David Clarke",
+          "date": "2027-11-18",
+          "time": "14:00",
+          "venue": "St Oswald's Chapel",
+          "address": "",
+          "message": "We would love you to join us.",
+          "dress": "Elegant festive attire · Suits or smart formals",
+          "rsvpBy": "2027-11-11"
+        }
+      }
+    },
+    {
       "id": "deepam",
       "name": "Deepam",
       "style": "deepam",
-      "price": 199,
+      "price": 165,
       "free": false,
-      "events": ["marriage"],
+      "events": [
+        "marriage"
+      ],
       "tagline": "Wedding",
       "description": "Tap to light a brass deepastambham in a Kerala temple courtyard, then the invitation, the celebrations, a countdown, and a reply.",
-      "asks": { "photos": 4, "audio": false, "location": false },
+      "asks": {
+        "photos": 4,
+        "audio": false,
+        "location": false
+      },
       "meta": {
         "names": "couple",
         "ceremony": "Muhurtham",
         "reception": "Reception",
-        "themes": [{ "id": "deepam", "name": "Deepam" }],
+        "themes": [
+          {
+            "id": "deepam",
+            "name": "Deepam"
+          }
+        ],
         "defaultTheme": "deepam",
         "shots": [
-          { "label": "Our journey" },
-          { "label": "Our journey" },
-          { "label": "Our journey" },
-          { "label": "Our journey" }
+          {
+            "label": "Our journey"
+          },
+          {
+            "label": "Our journey"
+          },
+          {
+            "label": "Our journey"
+          },
+          {
+            "label": "Our journey"
+          }
         ],
-        "rsvp": { "meal": false, "song": false, "maxGuests": 6 },
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 6
+        },
         "components": [
-          { "id": "opening", "label": "The lamp", "configurable": false, "fields": [] },
-          { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
-          { "id": "line", "label": "Blessing", "configurable": true, "fields": ["title"] },
-          { "id": "when", "label": "Muhurtham", "configurable": true, "fields": ["date", "time"] },
-          { "id": "ceremony", "label": "Muhurtham", "configurable": true, "fields": ["venue", "address"] },
-          { "id": "reception", "label": "Reception", "configurable": true, "fields": ["receptionTime", "receptionVenue", "receptionAddress"] },
-          { "id": "gallery", "label": "Our journey", "configurable": true, "fields": ["photos"] },
-          { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
-          { "id": "rsvp", "label": "Reply", "configurable": true, "fields": ["rsvpBy"] }
+          {
+            "id": "opening",
+            "label": "The lamp",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "names",
+            "label": "Couple",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "line",
+            "label": "Blessing",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "when",
+            "label": "Muhurtham",
+            "configurable": true,
+            "fields": [
+              "date",
+              "time"
+            ]
+          },
+          {
+            "id": "ceremony",
+            "label": "Muhurtham",
+            "configurable": true,
+            "fields": [
+              "venue",
+              "address"
+            ]
+          },
+          {
+            "id": "reception",
+            "label": "Reception",
+            "configurable": true,
+            "fields": [
+              "receptionTime",
+              "receptionVenue",
+              "receptionAddress"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Our journey",
+            "configurable": true,
+            "fields": [
+              "photos"
+            ]
+          },
+          {
+            "id": "countdown",
+            "label": "Countdown",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "rsvp",
+            "label": "Reply",
+            "configurable": true,
+            "fields": [
+              "rsvpBy"
+            ]
+          }
         ]
       },
       "samples": {
@@ -131,39 +409,131 @@
       "id": "peony",
       "name": "Peony",
       "style": "peony",
-      "price": 199,
+      "price": 135,
       "free": false,
-      "events": ["marriage"],
+      "events": [
+        "marriage"
+      ],
       "tagline": "Save the date",
       "description": "Tap a burgundy envelope and a polaroid prints the date, then the day continues with peonies, a countdown, a scratch to reveal, and a reply.",
-      "asks": { "photos": 8, "audio": false, "location": false },
+      "asks": {
+        "photos": 8,
+        "audio": false,
+        "location": false
+      },
       "meta": {
         "names": "couple",
         "ceremony": "The place",
         "reception": "",
-        "themes": [{ "id": "peony", "name": "Peony" }],
+        "themes": [
+          {
+            "id": "peony",
+            "name": "Peony"
+          }
+        ],
         "defaultTheme": "peony",
         "shots": [
-          { "label": "First page" },
-          { "label": "Reveal" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" }
+          {
+            "label": "First page"
+          },
+          {
+            "label": "Reveal"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          }
         ],
-        "rsvp": { "meal": false, "song": false, "maxGuests": 6 },
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 6
+        },
         "components": [
-          { "id": "opening", "label": "The envelope", "configurable": false, "fields": [] },
-          { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
-          { "id": "line", "label": "Invitation line", "configurable": true, "fields": ["title"] },
-          { "id": "when", "label": "The date", "configurable": true, "fields": ["date", "time"] },
-          { "id": "ceremony", "label": "The place", "configurable": true, "fields": ["venue", "address"] },
-          { "id": "gallery", "label": "Photographs", "configurable": true, "fields": ["photos"] },
-          { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
-          { "id": "message", "label": "Scratch to reveal", "configurable": true, "fields": ["message"] },
-          { "id": "rsvp", "label": "Reply", "configurable": true, "fields": ["rsvpBy"] }
+          {
+            "id": "opening",
+            "label": "The envelope",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "names",
+            "label": "Couple",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "line",
+            "label": "Invitation line",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "when",
+            "label": "The date",
+            "configurable": true,
+            "fields": [
+              "date",
+              "time"
+            ]
+          },
+          {
+            "id": "ceremony",
+            "label": "The place",
+            "configurable": true,
+            "fields": [
+              "venue",
+              "address"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Photographs",
+            "configurable": true,
+            "fields": [
+              "photos"
+            ]
+          },
+          {
+            "id": "countdown",
+            "label": "Countdown",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "message",
+            "label": "Scratch to reveal",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "rsvp",
+            "label": "Reply",
+            "configurable": true,
+            "fields": [
+              "rsvpBy"
+            ]
+          }
         ]
       },
       "samples": {
@@ -196,7 +566,7 @@
       "id": "sage",
       "name": "Sage",
       "style": "sage",
-      "price": 199,
+      "price": 36,
       "free": false,
       "events": [
         "marriage"
@@ -220,14 +590,30 @@
         ],
         "defaultTheme": "sage",
         "shots": [
-          { "label": "First page" },
-          { "label": "Reveal" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" },
-          { "label": "Gallery" }
+          {
+            "label": "First page"
+          },
+          {
+            "label": "Reveal"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          },
+          {
+            "label": "Gallery"
+          }
         ],
         "rsvp": {
           "meal": false,
@@ -337,7 +723,7 @@
       "id": "secretgarden",
       "name": "The Secret Garden",
       "style": "secretgarden",
-      "price": 199,
+      "price": 139,
       "free": false,
       "events": [
         "marriage"
@@ -499,7 +885,7 @@
       "id": "bali",
       "name": "Bali Romance",
       "style": "bali",
-      "price": 199,
+      "price": 95,
       "free": false,
       "events": [
         "engagement"
@@ -654,7 +1040,7 @@
       "id": "estate",
       "name": "The Painted Estate",
       "style": "estate",
-      "price": 199,
+      "price": 185,
       "free": false,
       "events": [
         "marriage"
@@ -816,7 +1202,7 @@
       "id": "forever",
       "name": "Garden of Forever",
       "style": "forever",
-      "price": 199,
+      "price": 85,
       "free": false,
       "events": [
         "marriage"
@@ -988,7 +1374,7 @@
       "id": "marble",
       "name": "Marble Promise",
       "style": "marble",
-      "price": 199,
+      "price": 175,
       "free": false,
       "events": [
         "marriage"
@@ -1160,7 +1546,7 @@
       "id": "raas",
       "name": "Eternal Raas",
       "style": "raas",
-      "price": 199,
+      "price": 159,
       "free": false,
       "events": [
         "marriage"
@@ -1332,7 +1718,7 @@
       "id": "celestial",
       "name": "Celestial Vows",
       "style": "celestial",
-      "price": 199,
+      "price": 149,
       "free": false,
       "events": [
         "marriage"
@@ -1658,7 +2044,7 @@
       "id": "blockbuster",
       "name": "Blockbuster",
       "style": "blockbuster",
-      "price": 199,
+      "price": 75,
       "free": false,
       "events": [
         "marriage"
@@ -1829,7 +2215,7 @@
       "id": "backwater",
       "name": "Backwater Story",
       "style": "backwater",
-      "price": 199,
+      "price": 26,
       "free": false,
       "events": [
         "marriage"
@@ -2008,7 +2394,7 @@
       "id": "peacock",
       "name": "Peacock Dance",
       "style": "peacock",
-      "price": 199,
+      "price": 145,
       "free": false,
       "events": [
         "marriage"
@@ -2198,7 +2584,7 @@
       "id": "journal",
       "name": "Watercolour Journal",
       "style": "journal",
-      "price": 199,
+      "price": 72,
       "free": false,
       "events": [
         "marriage"
@@ -2388,7 +2774,7 @@
       "id": "templebells",
       "name": "Temple Bells",
       "style": "templebells",
-      "price": 199,
+      "price": 129,
       "free": false,
       "events": [
         "marriage"
@@ -2570,7 +2956,7 @@
       "id": "satinbow",
       "name": "Satin Bow",
       "style": "satinbow",
-      "price": 199,
+      "price": 215,
       "free": false,
       "events": [
         "marriage"
@@ -2752,7 +3138,7 @@
       "id": "starryfairytale",
       "name": "Starry Fairytale",
       "style": "starryfairytale",
-      "price": 199,
+      "price": 225,
       "free": false,
       "events": [
         "marriage"
@@ -2900,7 +3286,7 @@
       "id": "weddingride",
       "name": "Wedding Ride",
       "style": "weddingride",
-      "price": 199,
+      "price": 230,
       "free": false,
       "events": [
         "marriage"
@@ -3107,7 +3493,7 @@
       "id": "firstdance",
       "name": "First Dance",
       "style": "firstdance",
-      "price": 199,
+      "price": 27,
       "free": false,
       "events": [
         "marriage"
@@ -3312,7 +3698,7 @@
       "id": "baptism2",
       "name": "Baptism",
       "style": "baptism2",
-      "price": 199,
+      "price": 32,
       "free": false,
       "events": [
         "baptism"
@@ -3507,7 +3893,7 @@
       "id": "rose",
       "name": "Rose Glass",
       "style": "rose",
-      "price": 199,
+      "price": 29,
       "free": false,
       "events": [
         "marriage"
@@ -3677,7 +4063,7 @@
       "id": "lotus",
       "name": "Lotus Lens",
       "style": "lotus",
-      "price": 199,
+      "price": 28,
       "free": false,
       "events": [
         "marriage"
@@ -3719,38 +4105,140 @@
       "id": "lotusengage",
       "name": "Lotus Engagement",
       "style": "lotusengage",
-      "price": 199,
+      "price": 195,
       "free": false,
-      "events": ["engagement"],
+      "events": [
+        "engagement"
+      ],
       "tagline": "Engagement",
       "description": "A courtyard engagement. Guests tap the camera, the window opens, and the evening by the lake follows.",
-      "asks": { "photos": 6, "audio": false, "location": true },
+      "asks": {
+        "photos": 6,
+        "audio": false,
+        "location": true
+      },
       "meta": {
         "names": "couple",
         "ceremony": "The engagement",
-        "themes": [{ "id": "lotusengage", "name": "Lotus blush" }],
+        "themes": [
+          {
+            "id": "lotusengage",
+            "name": "Lotus blush"
+          }
+        ],
         "defaultTheme": "lotusengage",
         "shots": [
-          { "label": "Opening photo" },
-          { "label": "Opening photo" },
-          { "label": "Opening photo" },
-          { "label": "Us, so far" },
-          { "label": "Us, so far" },
-          { "label": "Us, so far" }
+          {
+            "label": "Opening photo"
+          },
+          {
+            "label": "Opening photo"
+          },
+          {
+            "label": "Opening photo"
+          },
+          {
+            "label": "Us, so far"
+          },
+          {
+            "label": "Us, so far"
+          },
+          {
+            "label": "Us, so far"
+          }
         ],
-        "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 10
+        },
         "components": [
-          { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },
-          { "id": "titleart", "label": "Malayalam title", "configurable": true, "fields": [] },
-          { "id": "hosts", "label": "Blessing", "configurable": true, "fields": ["hosts"] },
-          { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
-          { "id": "message", "label": "Welcome", "configurable": true, "fields": ["message"] },
-          { "id": "when", "label": "Engagement day", "configurable": true, "fields": ["date", "time"] },
-          { "id": "ceremony", "label": "The Lotus Courtyard", "configurable": true, "fields": ["venue", "address", "lat", "lng"] },
-          { "id": "gallery", "label": "Photographs", "configurable": true, "fields": ["photos"] },
-          { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
-          { "id": "programme", "label": "The celebration", "configurable": true, "fields": ["lines"] },
-          { "id": "rsvp", "label": "Kindly reply", "configurable": true, "fields": ["rsvpBy"] }
+          {
+            "id": "opening",
+            "label": "The camera",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "titleart",
+            "label": "Malayalam title",
+            "configurable": true,
+            "fields": []
+          },
+          {
+            "id": "hosts",
+            "label": "Blessing",
+            "configurable": true,
+            "fields": [
+              "hosts"
+            ]
+          },
+          {
+            "id": "names",
+            "label": "Couple",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Welcome",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "when",
+            "label": "Engagement day",
+            "configurable": true,
+            "fields": [
+              "date",
+              "time"
+            ]
+          },
+          {
+            "id": "ceremony",
+            "label": "The Lotus Courtyard",
+            "configurable": true,
+            "fields": [
+              "venue",
+              "address",
+              "lat",
+              "lng"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Photographs",
+            "configurable": true,
+            "fields": [
+              "photos"
+            ]
+          },
+          {
+            "id": "countdown",
+            "label": "Countdown",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "programme",
+            "label": "The celebration",
+            "configurable": true,
+            "fields": [
+              "lines"
+            ]
+          },
+          {
+            "id": "rsvp",
+            "label": "Kindly reply",
+            "configurable": true,
+            "fields": [
+              "rsvpBy"
+            ]
+          }
         ]
       },
       "samples": {
@@ -3783,7 +4271,7 @@
       "id": "goa",
       "name": "Goa Gates",
       "style": "goa",
-      "price": 199,
+      "price": 31,
       "free": false,
       "events": [
         "marriage"
@@ -3825,7 +4313,7 @@
       "id": "lace",
       "name": "Lace Reveal",
       "style": "lace",
-      "price": 199,
+      "price": 45,
       "free": false,
       "events": [
         "marriage"
@@ -3989,7 +4477,7 @@
       "id": "gazal",
       "name": "Gazal",
       "style": "gazal",
-      "price": 199,
+      "price": 109,
       "free": false,
       "events": [
         "marriage"
@@ -4170,7 +4658,7 @@
       "id": "aurelia",
       "name": "Aurelia",
       "style": "aurelia",
-      "price": 199,
+      "price": 89,
       "free": false,
       "events": [
         "marriage"
@@ -4333,7 +4821,7 @@
       "id": "anna",
       "name": "Anna",
       "style": "anna",
-      "price": 199,
+      "price": 25,
       "free": false,
       "events": [
         "marriage"
@@ -4541,7 +5029,7 @@
       "id": "baptism",
       "name": "Baptism",
       "style": "baptism",
-      "price": 199,
+      "price": 34,
       "free": false,
       "events": [
         "baptism"
@@ -4736,7 +5224,7 @@
       "id": "vivah",
       "name": "Vivah",
       "style": "vivah",
-      "price": 199,
+      "price": 105,
       "free": false,
       "events": [
         "marriage"
@@ -4937,7 +5425,7 @@
       "id": "beach",
       "name": "Beach",
       "style": "beach",
-      "price": 199,
+      "price": 69,
       "free": false,
       "events": [
         "marriage"
@@ -5127,7 +5615,7 @@
       "id": "hearth",
       "name": "Hearth",
       "style": "home",
-      "price": 199,
+      "price": 42,
       "free": false,
       "events": [
         "housewarming"
@@ -5296,7 +5784,7 @@
       "id": "shaadi",
       "name": "Shaadi",
       "style": "shaadi",
-      "price": 199,
+      "price": 119,
       "free": false,
       "events": [
         "marriage"
@@ -5512,7 +6000,7 @@
       "id": "thiruvizha",
       "name": "Thiruvizha",
       "style": "thiruvizha",
-      "price": 199,
+      "price": 115,
       "free": false,
       "events": [
         "marriage"
@@ -5723,7 +6211,7 @@
       "id": "peace",
       "name": "Peace",
       "style": "peace",
-      "price": 199,
+      "price": 33,
       "free": false,
       "events": [
         "marriage"
@@ -5950,7 +6438,7 @@
       "id": "botanica",
       "name": "Blush Botanica",
       "style": "botanica",
-      "price": 199,
+      "price": 79,
       "free": false,
       "events": [
         "marriage"
@@ -6156,7 +6644,7 @@
       "id": "heavenly",
       "name": "Heavenly",
       "style": "heavenly",
-      "price": 199,
+      "price": 59,
       "free": false,
       "events": [
         "marriage"
@@ -6338,7 +6826,7 @@
       "id": "pull",
       "name": "Pull of Love",
       "style": "pull",
-      "price": 199,
+      "price": 55,
       "free": false,
       "events": [
         "marriage"
@@ -6532,7 +7020,7 @@
       "id": "inland",
       "name": "Inland Letter",
       "style": "inland",
-      "price": 199,
+      "price": 38,
       "free": false,
       "events": [
         "birthday"
@@ -6708,7 +7196,7 @@
       "id": "grandoor",
       "name": "The Grand Door",
       "style": "grandoor",
-      "price": 199,
+      "price": 48,
       "free": false,
       "events": [
         "marriage"
@@ -6867,7 +7355,7 @@
       "id": "grandenvelope",
       "name": "Grand Envelope",
       "style": "grandenvelope",
-      "price": 199,
+      "price": 49,
       "free": false,
       "events": [
         "marriage"
@@ -7045,7 +7533,7 @@
       "id": "palace",
       "name": "Palace",
       "style": "palace",
-      "price": 199,
+      "price": 125,
       "free": false,
       "events": [
         "marriage"
@@ -7216,7 +7704,7 @@
       "id": "moonlit",
       "name": "Moonlit Jharokha",
       "style": "moonlit",
-      "price": 199,
+      "price": 99,
       "free": false,
       "events": [
         "marriage"
@@ -7387,7 +7875,7 @@
       "id": "villa",
       "name": "Villa Serena",
       "style": "villa",
-      "price": 199,
+      "price": 65,
       "free": false,
       "events": [
         "marriage"
@@ -7540,7 +8028,7 @@
       "id": "hansa",
       "name": "Hansa",
       "style": "hansa",
-      "price": 199,
+      "price": 35,
       "free": false,
       "events": [
         "marriage"
@@ -7708,7 +8196,7 @@
       "id": "bloom",
       "name": "Bloom Letter",
       "style": "bloom",
-      "price": 199,
+      "price": 39,
       "free": false,
       "events": [
         "marriage"

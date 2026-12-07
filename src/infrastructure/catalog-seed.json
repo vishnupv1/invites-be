@@ -1,5 +1,5 @@
 {
-  "revision": 22,
+  "revision": 23,
   "events": [
     {
       "id": "marriage",
@@ -70,7 +70,7 @@
       "id": "redthread",
       "name": "The Red Thread",
       "style": "redthread",
-      "price": 205,
+      "price": 175,
       "free": false,
       "events": [
         "marriage"
@@ -262,7 +262,7 @@
       "id": "deepam",
       "name": "Deepam",
       "style": "deepam",
-      "price": 165,
+      "price": 180,
       "free": false,
       "events": [
         "marriage"
@@ -409,7 +409,7 @@
       "id": "peony",
       "name": "Peony",
       "style": "peony",
-      "price": 135,
+      "price": 185,
       "free": false,
       "events": [
         "marriage"
@@ -566,7 +566,7 @@
       "id": "sage",
       "name": "Sage",
       "style": "sage",
-      "price": 36,
+      "price": 155,
       "free": false,
       "events": [
         "marriage"
@@ -723,7 +723,7 @@
       "id": "secretgarden",
       "name": "The Secret Garden",
       "style": "secretgarden",
-      "price": 139,
+      "price": 170,
       "free": false,
       "events": [
         "marriage"
@@ -885,7 +885,7 @@
       "id": "bali",
       "name": "Bali Romance",
       "style": "bali",
-      "price": 95,
+      "price": 115,
       "free": false,
       "events": [
         "engagement"
@@ -1040,7 +1040,7 @@
       "id": "estate",
       "name": "The Painted Estate",
       "style": "estate",
-      "price": 185,
+      "price": 200,
       "free": false,
       "events": [
         "marriage"
@@ -1374,7 +1374,7 @@
       "id": "marble",
       "name": "Marble Promise",
       "style": "marble",
-      "price": 175,
+      "price": 160,
       "free": false,
       "events": [
         "marriage"
@@ -1546,7 +1546,7 @@
       "id": "raas",
       "name": "Eternal Raas",
       "style": "raas",
-      "price": 159,
+      "price": 150,
       "free": false,
       "events": [
         "marriage"
@@ -1718,7 +1718,7 @@
       "id": "celestial",
       "name": "Celestial Vows",
       "style": "celestial",
-      "price": 149,
+      "price": 140,
       "free": false,
       "events": [
         "marriage"
@@ -2044,7 +2044,7 @@
       "id": "blockbuster",
       "name": "Blockbuster",
       "style": "blockbuster",
-      "price": 75,
+      "price": 65,
       "free": false,
       "events": [
         "marriage"
@@ -2215,7 +2215,7 @@
       "id": "backwater",
       "name": "Backwater Story",
       "style": "backwater",
-      "price": 26,
+      "price": 60,
       "free": false,
       "events": [
         "marriage"
@@ -2394,7 +2394,7 @@
       "id": "peacock",
       "name": "Peacock Dance",
       "style": "peacock",
-      "price": 145,
+      "price": 120,
       "free": false,
       "events": [
         "marriage"
@@ -2584,7 +2584,7 @@
       "id": "journal",
       "name": "Watercolour Journal",
       "style": "journal",
-      "price": 72,
+      "price": 75,
       "free": false,
       "events": [
         "marriage"
@@ -2774,7 +2774,7 @@
       "id": "templebells",
       "name": "Temple Bells",
       "style": "templebells",
-      "price": 129,
+      "price": 130,
       "free": false,
       "events": [
         "marriage"
@@ -2956,7 +2956,7 @@
       "id": "satinbow",
       "name": "Satin Bow",
       "style": "satinbow",
-      "price": 215,
+      "price": 195,
       "free": false,
       "events": [
         "marriage"
@@ -3138,7 +3138,7 @@
       "id": "starryfairytale",
       "name": "Starry Fairytale",
       "style": "starryfairytale",
-      "price": 225,
+      "price": 210,
       "free": false,
       "events": [
         "marriage"
@@ -3493,7 +3493,7 @@
       "id": "firstdance",
       "name": "First Dance",
       "style": "firstdance",
-      "price": 27,
+      "price": 50,
       "free": false,
       "events": [
         "marriage"
@@ -3698,7 +3698,7 @@
       "id": "baptism2",
       "name": "Baptism",
       "style": "baptism2",
-      "price": 32,
+      "price": 30,
       "free": false,
       "events": [
         "baptism"
@@ -3893,7 +3893,7 @@
       "id": "rose",
       "name": "Rose Glass",
       "style": "rose",
-      "price": 29,
+      "price": 25,
       "free": false,
       "events": [
         "marriage"
@@ -4063,7 +4063,7 @@
       "id": "lotus",
       "name": "Lotus Lens",
       "style": "lotus",
-      "price": 28,
+      "price": 145,
       "free": false,
       "events": [
         "marriage"
@@ -4105,7 +4105,7 @@
       "id": "lotusengage",
       "name": "Lotus Engagement",
       "style": "lotusengage",
-      "price": 195,
+      "price": 220,
       "free": false,
       "events": [
         "engagement"
@@ -4271,7 +4271,7 @@
       "id": "goa",
       "name": "Goa Gates",
       "style": "goa",
-      "price": 31,
+      "price": 35,
       "free": false,
       "events": [
         "marriage"
@@ -4313,7 +4313,7 @@
       "id": "lace",
       "name": "Lace Reveal",
       "style": "lace",
-      "price": 45,
+      "price": 30,
       "free": false,
       "events": [
         "marriage"
@@ -4477,7 +4477,7 @@
       "id": "gazal",
       "name": "Gazal",
       "style": "gazal",
-      "price": 109,
+      "price": 125,
       "free": false,
       "events": [
         "marriage"
@@ -4658,7 +4658,7 @@
       "id": "aurelia",
       "name": "Aurelia",
       "style": "aurelia",
-      "price": 89,
+      "price": 95,
       "free": false,
       "events": [
         "marriage"
@@ -5029,7 +5029,7 @@
       "id": "baptism",
       "name": "Baptism",
       "style": "baptism",
-      "price": 34,
+      "price": 30,
       "free": false,
       "events": [
         "baptism"
@@ -5224,7 +5224,7 @@
       "id": "vivah",
       "name": "Vivah",
       "style": "vivah",
-      "price": 105,
+      "price": 80,
       "free": false,
       "events": [
         "marriage"
@@ -5425,7 +5425,7 @@
       "id": "beach",
       "name": "Beach",
       "style": "beach",
-      "price": 69,
+      "price": 55,
       "free": false,
       "events": [
         "marriage"
@@ -5615,7 +5615,7 @@
       "id": "hearth",
       "name": "Hearth",
       "style": "home",
-      "price": 42,
+      "price": 55,
       "free": false,
       "events": [
         "housewarming"
@@ -5784,7 +5784,7 @@
       "id": "shaadi",
       "name": "Shaadi",
       "style": "shaadi",
-      "price": 119,
+      "price": 100,
       "free": false,
       "events": [
         "marriage"
@@ -6000,7 +6000,7 @@
       "id": "thiruvizha",
       "name": "Thiruvizha",
       "style": "thiruvizha",
-      "price": 115,
+      "price": 90,
       "free": false,
       "events": [
         "marriage"
@@ -6211,7 +6211,7 @@
       "id": "peace",
       "name": "Peace",
       "style": "peace",
-      "price": 33,
+      "price": 40,
       "free": false,
       "events": [
         "marriage"
@@ -6438,7 +6438,7 @@
       "id": "botanica",
       "name": "Blush Botanica",
       "style": "botanica",
-      "price": 79,
+      "price": 105,
       "free": false,
       "events": [
         "marriage"
@@ -6644,7 +6644,7 @@
       "id": "heavenly",
       "name": "Heavenly",
       "style": "heavenly",
-      "price": 59,
+      "price": 40,
       "free": false,
       "events": [
         "marriage"
@@ -6826,7 +6826,7 @@
       "id": "pull",
       "name": "Pull of Love",
       "style": "pull",
-      "price": 55,
+      "price": 50,
       "free": false,
       "events": [
         "marriage"
@@ -7020,7 +7020,7 @@
       "id": "inland",
       "name": "Inland Letter",
       "style": "inland",
-      "price": 38,
+      "price": 40,
       "free": false,
       "events": [
         "birthday"
@@ -7196,7 +7196,7 @@
       "id": "grandoor",
       "name": "The Grand Door",
       "style": "grandoor",
-      "price": 48,
+      "price": 60,
       "free": false,
       "events": [
         "marriage"
@@ -7355,7 +7355,7 @@
       "id": "grandenvelope",
       "name": "Grand Envelope",
       "style": "grandenvelope",
-      "price": 49,
+      "price": 35,
       "free": false,
       "events": [
         "marriage"
@@ -7533,7 +7533,7 @@
       "id": "palace",
       "name": "Palace",
       "style": "palace",
-      "price": 125,
+      "price": 110,
       "free": false,
       "events": [
         "marriage"
@@ -7704,7 +7704,7 @@
       "id": "moonlit",
       "name": "Moonlit Jharokha",
       "style": "moonlit",
-      "price": 99,
+      "price": 70,
       "free": false,
       "events": [
         "marriage"
@@ -7875,7 +7875,7 @@
       "id": "villa",
       "name": "Villa Serena",
       "style": "villa",
-      "price": 65,
+      "price": 45,
       "free": false,
       "events": [
         "marriage"
@@ -8028,7 +8028,7 @@
       "id": "hansa",
       "name": "Hansa",
       "style": "hansa",
-      "price": 35,
+      "price": 45,
       "free": false,
       "events": [
         "marriage"
@@ -8196,7 +8196,7 @@
       "id": "bloom",
       "name": "Bloom Letter",
       "style": "bloom",
-      "price": 39,
+      "price": 25,
       "free": false,
       "events": [
         "marriage"

@@ -1,5 +1,5 @@
 {
-  "revision": 23,
+  "revision": 25,
   "events": [
     {
       "id": "marriage",
@@ -66,6 +66,190 @@
     }
   ],
   "templates": [
+    {
+      "id": "bettertogether",
+      "name": "Better Together",
+      "style": "bettertogether",
+      "price": 110,
+      "free": false,
+      "events": [
+        "marriage"
+      ],
+      "tagline": "Wedding",
+      "description": "A tandem bicycle carries a garden wedding into the day, a countdown, photographs, and a reply.",
+      "asks": {
+        "photos": 3,
+        "audio": false,
+        "location": false
+      },
+      "meta": {
+        "names": "couple",
+        "ceremony": "Wedding celebration",
+        "reception": "Dinner & dancing",
+        "themes": [
+          {
+            "id": "bettertogether",
+            "name": "Better Together"
+          }
+        ],
+        "defaultTheme": "bettertogether",
+        "shots": [
+          {
+            "label": "The ride"
+          },
+          {
+            "label": "A quiet moment"
+          },
+          {
+            "label": "With everyone"
+          }
+        ],
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 10
+        },
+        "components": [
+          {
+            "id": "opening",
+            "label": "The ride",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "line",
+            "label": "Headline",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Cover note",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "hosts",
+            "label": "Together with",
+            "configurable": true,
+            "fields": [
+              "hosts"
+            ]
+          },
+          {
+            "id": "names",
+            "label": "Couple",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "when",
+            "label": "Wedding day",
+            "configurable": true,
+            "fields": [
+              "date",
+              "time"
+            ]
+          },
+          {
+            "id": "ceremony",
+            "label": "Wedding celebration",
+            "configurable": true,
+            "fields": [
+              "venue",
+              "address"
+            ]
+          },
+          {
+            "id": "reception",
+            "label": "Dinner & dancing",
+            "configurable": true,
+            "fields": [
+              "receptionTime",
+              "receptionVenue",
+              "receptionAddress"
+            ]
+          },
+          {
+            "id": "programme",
+            "label": "Meet us there",
+            "configurable": true,
+            "fields": [
+              "lines"
+            ]
+          },
+          {
+            "id": "story",
+            "label": "How it began",
+            "configurable": true,
+            "fields": [
+              "lines"
+            ]
+          },
+          {
+            "id": "dress",
+            "label": "Come as you are",
+            "configurable": true,
+            "fields": [
+              "dress"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Little moments",
+            "configurable": true,
+            "fields": [
+              "photos"
+            ]
+          },
+          {
+            "id": "countdown",
+            "label": "Countdown",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "rsvp",
+            "label": "Reply",
+            "configurable": true,
+            "fields": [
+              "rsvpBy"
+            ]
+          }
+        ]
+      },
+      "samples": {
+        "marriage": {
+          "event": "marriage",
+          "hostEmail": "",
+          "receptionTime": "18:00",
+          "receptionVenue": "Example Garden Venue",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "",
+          "lat": "",
+          "lng": "",
+          "lines": "{\"story\":[{\"year\":\"\",\"title\":\"A simple hello\",\"text\":\"It started with a simple hello, and became a lifetime of love.\"},{\"year\":\"\",\"title\":\"Little adventures\",\"text\":\"From coffee dates to little adventures, every moment brought us closer. Now, we can't wait to begin our greatest adventure yet — together.\"},{\"year\":\"\",\"title\":\"A new chapter\",\"text\":\"And now, a new chapter begins.\"}],\"programme\":[{\"kick\":\"Join us for our celebration\",\"title\":\"Wedding celebration\",\"time\":\"14:00\",\"text\":\"Example Garden Venue\"},{\"kick\":\"Drinks and conversation\",\"title\":\"Welcome gathering\",\"time\":\"15:30\",\"text\":\"Example Garden Venue\"},{\"kick\":\"Dinner, speeches and dancing\",\"title\":\"Dinner & dancing\",\"time\":\"18:00\",\"text\":\"Example Garden Venue\"}]}",
+          "hosts": "Together with the people we love",
+          "names": "Alex & Sam",
+          "title": "We're getting\nmarried!",
+          "detail": "",
+          "date": "2027-11-20",
+          "time": "14:00",
+          "venue": "Example Garden Venue",
+          "address": "",
+          "message": "Two people. One journey.",
+          "dress": "Dress to celebrate, and make yourself comfortable.",
+          "rsvpBy": "2027-11-13"
+        }
+      }
+    },
     {
       "id": "redthread",
       "name": "The Red Thread",

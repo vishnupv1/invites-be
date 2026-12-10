@@ -24,6 +24,7 @@ export const inviteFieldsSchema = z.object({
   audio: z.string().max(300).default(""),
   lat: text,
   lng: text,
+  map: z.string().max(2000).default(""),
   lines: z.string().max(8000).default(""),
   canvas: z.string().max(80000).default(""),
 });

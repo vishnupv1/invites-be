@@ -1,10 +1,10 @@
 {
-  "revision": 25,
+  "revision": 26,
   "events": [
     {
       "id": "marriage",
-      "label": "Marriage",
-      "cardLabel": "Marriage",
+      "label": "Wedding",
+      "cardLabel": "Wedding",
       "detailLabel": "",
       "namesLabel": "Couple",
       "hostsLabel": "Families",
@@ -598,7 +598,7 @@
       "events": [
         "marriage"
       ],
-      "tagline": "Save the date",
+      "tagline": "Wedding",
       "description": "Tap a burgundy envelope and a polaroid prints the date, then the day continues with peonies, a countdown, a scratch to reveal, and a reply.",
       "asks": {
         "photos": 8,
@@ -755,7 +755,7 @@
       "events": [
         "marriage"
       ],
-      "tagline": "Save the date",
+      "tagline": "Wedding",
       "description": "Tap a sage envelope and a polaroid prints the date, then the day continues with photographs, a countdown, a scratch to reveal, and a reply.",
       "asks": {
         "photos": 8,
@@ -3880,7 +3880,7 @@
     },
     {
       "id": "baptism2",
-      "name": "Baptism",
+      "name": "Little Blessing",
       "style": "baptism2",
       "price": 30,
       "free": false,

@@ -332,7 +332,7 @@ export async function ensureCatalog() {
   if (applied && appliedRevision > revision) return;
 
   for (const event of seed.events) {
-    await EventModel.updateOne({ id: event.id }, { $setOnInsert: event }, { upsert: true });
+    await EventModel.updateOne({ id: event.id }, { $set: event }, { upsert: true });
   }
   const ids = seed.templates.map((template) => template.id);
   for (const template of seed.templates) {
@@ -699,6 +699,18 @@ export async function listPurchases(token: string | undefined) {
   const host = await hostFromToken(token);
   const rows = await PurchaseModel.find({ hostId: host.id }).lean();
   return rows.map((row) => row.templateId);
+}
+
+export async function listPurchaseReceipts(token: string | undefined) {
+  const host = await hostFromToken(token);
+  const rows = await PurchaseModel.find({ hostId: host.id }).sort({ createdAt: -1 }).lean();
+  return rows.map((row) => ({
+    templateId: row.templateId,
+    price: row.price,
+    coupon: row.coupon || "",
+    at: row.createdAt?.toISOString() ?? "",
+    paymentId: row.razorpayPaymentId || "",
+  }));
 }
 
 async function assertCanUse(host: { email: string }, templateId: string) {

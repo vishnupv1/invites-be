@@ -3,7 +3,7 @@ import multipart from "@fastify/multipart";
 import Fastify from "fastify";
 import { createReadStream } from "node:fs";
 import { z } from "zod";
-import { addGreeting, adminSummary, createInvite, createPaymentOrder, deleteInvite, endSession, getCatalogTemplate, getOwnInvite, getPublicInvite, hostFromToken, listEvents, listGreetings, listInvites, listPendingPayments, listPurchases, listTemplates, logIn, openSession, publicHost, publishInvite, purchaseTemplate, readMedia, recoverPendingPayment, renameHost, saveFeedback, saveInvite, saveMedia, signInWithGoogle, signUp, verifyCoupon, verifyPayment } from "../application/services.js";
+import { addGreeting, adminSummary, createInvite, createPaymentOrder, deleteInvite, endSession, getCatalogTemplate, getOwnInvite, getPublicInvite, hostFromToken, listEvents, listGreetings, listInvites, listPendingPayments, listPurchaseReceipts, listPurchases, listTemplates, logIn, openSession, publicHost, publishInvite, purchaseTemplate, readMedia, recoverPendingPayment, renameHost, saveFeedback, saveInvite, saveMedia, signInWithGoogle, signUp, verifyCoupon, verifyPayment } from "../application/services.js";
 import { suggestTemplates } from "../application/suggest.js";
 import { config } from "../config.js";
 import { AppError } from "../domain/errors.js";
@@ -153,6 +153,7 @@ export function buildServer() {
   });
 
   app.get("/api/purchases", async (request) => listPurchases(bearer(request.headers.authorization)));
+  app.get("/api/purchases/receipts", async (request) => listPurchaseReceipts(bearer(request.headers.authorization)));
 
   app.post("/api/payments/order", async (request) => {
     const body = z.object({ templateId: z.string(), coupon: z.string().max(40).optional() }).parse(request.body);

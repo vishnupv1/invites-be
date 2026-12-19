@@ -3,5 +3,6 @@ uploads
 .env
 dist
 *.log
+*.tsbuildinfo
 .DS_Store
 .env.example

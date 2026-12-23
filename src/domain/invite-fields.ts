@@ -3,12 +3,12 @@ import { z } from "zod";
 const text = z.string().max(500).default("");
 
 export const inviteFieldsSchema = z.object({
-  event: z.enum(["marriage", "reception", "birthday", "anniversary", "engagement", "housewarming", "baptism"]),
+  event: z.enum(["marriage", "reception", "birthday", "anniversary", "engagement", "housewarming", "baptism", "christmas"]),
   hosts: text,
   names: z.string().trim().min(1).max(200),
   title: text,
   detail: text,
-  date: z.string().min(8).max(20),
+  date: z.string().max(20).default(""),
   time: text,
   venue: text,
   address: z.string().max(500).default(""),

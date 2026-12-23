@@ -1,5 +1,5 @@
 {
-  "revision": 26,
+  "revision": 32,
   "events": [
     {
       "id": "marriage",
@@ -63,9 +63,110 @@
       "namesLabel": "Child",
       "hostsLabel": "Parents",
       "titleLabel": "Invitation line"
+    },
+    {
+      "id": "christmas",
+      "label": "Christmas",
+      "cardLabel": "Christmas",
+      "detailLabel": "",
+      "namesLabel": "Your name",
+      "hostsLabel": "From",
+      "titleLabel": "Greeting"
     }
   ],
   "templates": [
+    {
+      "id": "christmas",
+      "name": "Christmas Wish",
+      "style": "christmas",
+      "price": 0,
+      "free": true,
+      "events": [
+        "christmas"
+      ],
+      "tagline": "Christmas",
+      "description": "Santa opens onto a Christmas wish, a snowy cottage, and a card for someone special.",
+      "asks": {
+        "photos": 0,
+        "audio": false,
+        "location": false
+      },
+      "meta": {
+        "names": "family",
+        "ceremony": "Christmas wish",
+        "themes": [
+          {
+            "id": "christmas",
+            "name": "Christmas Wish"
+          }
+        ],
+        "defaultTheme": "christmas",
+        "shots": [],
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 0
+        },
+        "components": [
+          {
+            "id": "opening",
+            "label": "Santa",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "names",
+            "label": "Your name",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "line",
+            "label": "Greeting",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Wish",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          }
+        ]
+      },
+      "samples": {
+        "christmas": {
+          "event": "christmas",
+          "hostEmail": "",
+          "receptionTime": "",
+          "receptionVenue": "",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "",
+          "lat": "",
+          "lng": "",
+          "lines": "",
+          "map": "",
+          "hosts": "With love, always",
+          "names": "Meera",
+          "title": "Merry Christmas",
+          "detail": "",
+          "date": "",
+          "time": "",
+          "venue": "",
+          "address": "",
+          "message": "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+          "dress": "",
+          "rsvpBy": ""
+        }
+      }
+    },
     {
       "id": "bettertogether",
       "name": "Better Together",

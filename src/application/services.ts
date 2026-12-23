@@ -324,6 +324,10 @@ function catalogSeed() {
   return catalogSeedFile as { revision?: number; events: SeedEvent[]; templates: SeedTemplate[] };
 }
 
+function wishWithoutDate(templateId: string, event?: unknown) {
+  return templateId === "christmas" || event === "christmas";
+}
+
 export async function ensureCatalog() {
   const seed = catalogSeed();
   const revision = Number.isInteger(seed.revision) ? Number(seed.revision) : 0;
@@ -865,6 +869,9 @@ export async function createInvite(token: string | undefined, templateId: string
   const host = await hostFromToken(token);
   await assertCanUse(host.id, templateId);
   const parsed = inviteFieldsSchema.parse(fields);
+  if (!wishWithoutDate(templateId, parsed.event) && parsed.date.trim().length < 8) {
+    throw new AppError(400, "Add the names and a date before publishing.");
+  }
   const invite = await InviteModel.create({
     hostId: host.id,
     templateId,
@@ -924,7 +931,10 @@ export async function publishInvite(token: string | undefined, id: string) {
   await assertCanUse(host, invite.templateId);
   const names = String(invite.fields?.names ?? "").trim();
   const date = String(invite.fields?.date ?? "").trim();
-  if (!names || date.length < 8) throw new AppError(400, "Add the names and a date before publishing.");
+  if (!names) throw new AppError(400, wishWithoutDate(invite.templateId, invite.fields?.event) ? "Add your name before publishing." : "Add the names and a date before publishing.");
+  if (!wishWithoutDate(invite.templateId, invite.fields?.event) && date.length < 8) {
+    throw new AppError(400, "Add the names and a date before publishing.");
+  }
   invite.names = names;
   invite.status = "live";
   await invite.save();

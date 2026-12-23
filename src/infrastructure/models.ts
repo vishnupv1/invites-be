@@ -65,7 +65,7 @@ const InviteSchema = new Schema(
     slug: { type: String, required: true, unique: true },
     names: { type: String, required: true },
     title: { type: String, default: "" },
-    date: { type: String, required: true },
+    date: { type: String, default: "" },
     status: { type: String, enum: ["draft", "live"], default: "live" },
     fields: { type: Schema.Types.Mixed, required: true },
     editor: { type: Schema.Types.Mixed },

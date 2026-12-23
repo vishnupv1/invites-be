@@ -18,6 +18,7 @@ const CATALOG = [
   { id: "inland", name: "Inland Letter", occasion: "birthday", about: "Tear-open letter for a birthday party" },
   { id: "baptism", name: "Little Blessing", occasion: "baptism", about: "Dove and sky baptism, naming, or baby blessing" },
   { id: "hearth", name: "Hearth", occasion: "housewarming", about: "Front door opening for a housewarming" },
+  { id: "christmas", name: "Christmas Wish", occasion: "christmas", about: "Snowy cottage Christmas greeting with a wish card" },
 ] as const;
 
 const IDS = new Set<string>(CATALOG.map((item) => item.id));
@@ -27,9 +28,9 @@ Templates:
 ${CATALOG.map((item) => `- ${item.id}: ${item.name}. ${item.occasion}. ${item.about}`).join("\n")}
 
 Reply with JSON only: {"relevant": true or false, "ids": ["id"]}
-relevant is true only when the sentence is about a real celebration: wedding, nikah, shaadi, engagement, reception, birthday, baptism, naming ceremony, baby shower, housewarming, griha pravesh, anniversary, or a similar gathering.
+relevant is true only when the sentence is about a real celebration: wedding, nikah, shaadi, engagement, reception, birthday, baptism, naming ceremony, baby shower, housewarming, griha pravesh, anniversary, Christmas, or a similar gathering.
 relevant is false for nonsense, chores, shopping, code, weather, news, insults, or anything that is not a celebration.
-When relevant, return up to 3 ids from the list, best match first. Weddings and engagements use wedding templates. A nikah prefers gazal, then other weddings. A birthday prefers inland. A baptism, naming, or baby shower prefers baptism. A housewarming prefers hearth.
+When relevant, return up to 3 ids from the list, best match first. Weddings and engagements use wedding templates. A nikah prefers gazal, then other weddings. A birthday prefers inland. A baptism, naming, or baby shower prefers baptism. A housewarming prefers hearth. A Christmas wish prefers christmas.
 When not relevant, ids must be an empty array.`;
 
 export async function suggestTemplates(query: string): Promise<{ relevant: boolean; ids: string[] }> {

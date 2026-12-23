@@ -325,7 +325,7 @@ function catalogSeed() {
 }
 
 function wishWithoutDate(templateId: string, event?: unknown) {
-  return templateId === "christmas" || event === "christmas";
+  return templateId === "christmas" || templateId === "giftroom" || templateId === "cabin" || event === "christmas";
 }
 
 export async function ensureCatalog() {

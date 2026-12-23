@@ -1,5 +1,5 @@
 {
-  "revision": 33,
+  "revision": 35,
   "events": [
     {
       "id": "marriage",
@@ -111,6 +111,206 @@
           {
             "id": "opening",
             "label": "Santa",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "names",
+            "label": "Your name",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "line",
+            "label": "Greeting",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Wish",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "music",
+            "label": "Music",
+            "configurable": true,
+            "fields": [
+              "audio"
+            ]
+          }
+        ]
+      },
+      "samples": {
+        "christmas": {
+          "event": "christmas",
+          "hostEmail": "",
+          "receptionTime": "",
+          "receptionVenue": "",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "/music/carol-of-the-bells.mp3",
+          "lat": "",
+          "lng": "",
+          "lines": "",
+          "map": "",
+          "hosts": "With love, always",
+          "names": "Meera",
+          "title": "Merry Christmas",
+          "detail": "",
+          "date": "",
+          "time": "",
+          "venue": "",
+          "address": "",
+          "message": "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+          "dress": "",
+          "rsvpBy": ""
+        }
+      }
+    },
+    {
+      "id": "cabin",
+      "name": "Santa's Cabin",
+      "style": "cabin",
+      "price": 0,
+      "free": true,
+      "events": [
+        "christmas"
+      ],
+      "tagline": "Christmas",
+      "description": "A 3D walk through the snow into Santa's cabin, ending at the tree, Santa, and gifts you can open.",
+      "asks": {
+        "photos": 0,
+        "audio": true,
+        "location": false
+      },
+      "meta": {
+        "names": "family",
+        "ceremony": "Christmas wish",
+        "themes": [
+          {
+            "id": "cabin",
+            "name": "Santa's Cabin"
+          }
+        ],
+        "defaultTheme": "cabin",
+        "shots": [],
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 0
+        },
+        "components": [
+          {
+            "id": "opening",
+            "label": "The cabin",
+            "configurable": false,
+            "fields": []
+          },
+          {
+            "id": "names",
+            "label": "Your name",
+            "configurable": true,
+            "fields": [
+              "names"
+            ]
+          },
+          {
+            "id": "line",
+            "label": "Greeting",
+            "configurable": true,
+            "fields": [
+              "title"
+            ]
+          },
+          {
+            "id": "message",
+            "label": "Wish",
+            "configurable": true,
+            "fields": [
+              "message"
+            ]
+          },
+          {
+            "id": "music",
+            "label": "Music",
+            "configurable": true,
+            "fields": [
+              "audio"
+            ]
+          }
+        ]
+      },
+      "samples": {
+        "christmas": {
+          "event": "christmas",
+          "hostEmail": "",
+          "receptionTime": "",
+          "receptionVenue": "",
+          "receptionAddress": "",
+          "photos": [],
+          "audio": "/music/carol-of-the-bells.mp3",
+          "lat": "",
+          "lng": "",
+          "lines": "",
+          "map": "",
+          "hosts": "With love, always",
+          "names": "Meera",
+          "title": "Merry Christmas",
+          "detail": "",
+          "date": "",
+          "time": "",
+          "venue": "",
+          "address": "",
+          "message": "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+          "dress": "",
+          "rsvpBy": ""
+        }
+      }
+    },
+    {
+      "id": "giftroom",
+      "name": "Gift Room",
+      "style": "giftroom",
+      "price": 0,
+      "free": true,
+      "events": [
+        "christmas"
+      ],
+      "tagline": "Christmas",
+      "description": "A 3D walk through a Christmas house that ends at gifts you can open, with a wish from you.",
+      "asks": {
+        "photos": 0,
+        "audio": true,
+        "location": false
+      },
+      "meta": {
+        "names": "family",
+        "ceremony": "Christmas wish",
+        "themes": [
+          {
+            "id": "giftroom",
+            "name": "Gift Room"
+          }
+        ],
+        "defaultTheme": "giftroom",
+        "shots": [],
+        "rsvp": {
+          "meal": false,
+          "song": false,
+          "maxGuests": 0
+        },
+        "components": [
+          {
+            "id": "opening",
+            "label": "The house",
             "configurable": false,
             "fields": []
           },

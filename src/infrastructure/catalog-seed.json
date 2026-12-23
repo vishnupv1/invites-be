@@ -1,5 +1,5 @@
 {
-  "revision": 32,
+  "revision": 33,
   "events": [
     {
       "id": "marriage",
@@ -88,7 +88,7 @@
       "description": "Santa opens onto a Christmas wish, a snowy cottage, and a card for someone special.",
       "asks": {
         "photos": 0,
-        "audio": false,
+        "audio": true,
         "location": false
       },
       "meta": {
@@ -137,6 +137,14 @@
             "fields": [
               "message"
             ]
+          },
+          {
+            "id": "music",
+            "label": "Music",
+            "configurable": true,
+            "fields": [
+              "audio"
+            ]
           }
         ]
       },
@@ -148,7 +156,7 @@
           "receptionVenue": "",
           "receptionAddress": "",
           "photos": [],
-          "audio": "",
+          "audio": "/music/carol-of-the-bells.mp3",
           "lat": "",
           "lng": "",
           "lines": "",

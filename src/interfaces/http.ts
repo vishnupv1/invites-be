@@ -1,9 +1,9 @@
 import cors from "@fastify/cors";
 import multipart from "@fastify/multipart";
-import Fastify from "fastify";
+import Fastify, { type FastifyRequest } from "fastify";
 import { createReadStream } from "node:fs";
 import { z } from "zod";
-import { addGreeting, adminSummary, createInvite, createPaymentOrder, deleteInvite, endSession, getCatalogTemplate, getOwnInvite, getPublicInvite, hostFromToken, listEvents, listGreetings, listInvites, listPendingPayments, listPurchaseReceipts, listPurchases, listTemplates, logIn, openSession, publicHost, publishInvite, purchaseTemplate, readMedia, recoverPendingPayment, renameHost, saveFeedback, saveInvite, saveMedia, signInWithGoogle, signUp, verifyCoupon, verifyPayment } from "../application/services.js";
+import { addGreeting, adminSummary, approveGreeting, createInvite, createPaymentOrder, deleteInvite, endSession, getCatalogTemplate, getOwnInvite, getPublicInvite, hostFromToken, listEvents, listGreetings, listInvites, listPendingPayments, listPurchaseReceipts, listPurchases, listTemplates, logIn, openSession, publicHost, publishInvite, purchaseTemplate, readMedia, recoverPendingPayment, renameHost, saveFeedback, saveInvite, saveMedia, signInWithGoogle, signUp, verifyCoupon, verifyPayment } from "../application/services.js";
 import { suggestTemplates } from "../application/suggest.js";
 import { config } from "../config.js";
 import { AppError } from "../domain/errors.js";
@@ -14,10 +14,25 @@ function bearer(header: string | undefined) {
   return header.slice(7);
 }
 
+/** Behind Vercel, request.ip is Vercel's own address and is the same for every guest. */
+function visitorIp(request: FastifyRequest) {
+  if (config.trustForwardedAddress) {
+    const forwarded = request.headers["x-vercel-forwarded-for"] ?? request.headers["x-forwarded-for"];
+    const first = String(forwarded ?? "").split(",")[0].trim();
+    if (first) return first;
+  }
+  return request.ip || "local";
+}
+
 const recentHits = new Map<string, number[]>();
 
 function tooMany(key: string, limit: number, windowMs: number) {
   const now = Date.now();
+  if (recentHits.size > 5000) {
+    for (const [other, hits] of recentHits) {
+      if (now - (hits.at(-1) ?? 0) >= windowMs) recentHits.delete(other);
+    }
+  }
   const recent = (recentHits.get(key) ?? []).filter((at) => now - at < windowMs);
   if (recent.length >= limit) {
     recentHits.set(key, recent);
@@ -67,7 +82,7 @@ export function buildServer() {
 
   const suggestHits = new Map<string, number[]>();
   app.post("/api/feedback", async (request, reply) => {
-    if (tooMany(`feedback:${request.ip}`, 8, 60_000)) {
+    if (tooMany(`feedback:${visitorIp(request)}`, 8, 60_000)) {
       return reply.status(429).send({ error: "Too many notes. Wait a minute and try again." });
     }
     const body = z
@@ -87,7 +102,7 @@ export function buildServer() {
 
   app.post("/api/suggest", async (request) => {
     const body = z.object({ query: z.string().trim().min(1).max(400) }).parse(request.body);
-    const ip = request.ip || "local";
+    const ip = visitorIp(request);
     const now = Date.now();
     const recent = (suggestHits.get(ip) ?? []).filter((at) => now - at < 60_000);
     if (recent.length >= 20) return { relevant: false, ids: [] };
@@ -127,7 +142,7 @@ export function buildServer() {
   });
 
   app.post("/api/session", async (request, reply) => {
-    if (tooMany(`session:${request.ip}`, 20, 60_000)) return reply.status(429).send({ error: "Too many attempts. Wait a minute and try again." });
+    if (tooMany(`session:${visitorIp(request)}`, 20, 60_000)) return reply.status(429).send({ error: "Too many attempts. Wait a minute and try again." });
     const body = z.object({ email: z.string().email(), name: z.string().min(1).max(120) }).parse(request.body);
     return openSession(body.email, body.name);
   });
@@ -253,6 +268,12 @@ export function buildServer() {
     return listGreetings(bearer(request.headers.authorization), slug);
   });
 
+  app.patch("/api/invites/:slug/greetings/:id", async (request) => {
+    const { slug, id } = request.params as { slug: string; id: string };
+    const body = z.object({ approved: z.boolean() }).parse(request.body);
+    return approveGreeting(bearer(request.headers.authorization), slug, id, body.approved);
+  });
+
   app.get("/api/invites/:slug", async (request) => {
     const { slug } = request.params as { slug: string };
     return getPublicInvite(slug);
@@ -260,12 +281,16 @@ export function buildServer() {
 
   app.post("/api/invites/:slug/greetings", async (request, reply) => {
     const { slug } = request.params as { slug: string };
-    if (tooMany(`greet:${request.ip}:${slug}`, 12, 60_000)) return reply.status(429).send({ error: "Too many replies. Wait a minute and try again." });
+    if (tooMany(`greet:${visitorIp(request)}:${slug}`, 60, 60_000)) return reply.status(429).send({ error: "Too many replies. Wait a minute and try again." });
     const body = z
       .object({
         name: z.string().trim().min(1).max(120),
         note: z.string().max(1000).default(""),
         attending: z.boolean().default(true),
+        guests: z.number().int().min(1).max(20).optional(),
+        functions: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
+        details: z.string().max(500).optional(),
+        kind: z.enum(["reply", "wish"]).default("reply"),
         replyToken: z.string().max(80).optional(),
       })
       .parse(request.body);

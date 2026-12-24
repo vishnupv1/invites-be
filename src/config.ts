@@ -45,6 +45,11 @@ const corsOrigins = [
   ]),
 ];
 
+/** The password this project once shipped with. It is public, so it never counts as a password. */
+export const OLD_ADMIN_PASSWORD = "12345";
+
+const adminPassword = process.env.ADMIN_PASSWORD ?? "";
+
 export const config = {
   port: Number(process.env.PORT ?? 4010),
   mongoUri: process.env.MONGODB_OG_URI || process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/vellum",
@@ -55,7 +60,9 @@ export const config = {
   googleClientSecret: (process.env.GOOGLE_CLIENT_SECRET ?? "").trim(),
   openaiApiKey: (process.env.OPENAI_API_KEY ?? "").trim(),
   adminEmail: (process.env.ADMIN_EMAIL ?? "admin@invitesready.com").trim().toLowerCase(),
-  adminPassword: process.env.ADMIN_PASSWORD ?? "12345",
+  adminPassword: adminPassword.trim() && adminPassword.trim() !== OLD_ADMIN_PASSWORD ? adminPassword : "",
+  // The forwarded address can be forged unless Vercel wrote it. The flag is for local tests.
+  trustForwardedAddress: Boolean(process.env.VERCEL) || process.env.TRUST_FORWARDED_ADDRESS === "1",
   adminEmails: (process.env.ADMIN_EMAILS ?? process.env.ADMIN_EMAIL ?? "admin@invitesready.com")
     .split(",")
     .map((email) => email.trim().toLowerCase())

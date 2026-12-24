@@ -5,8 +5,9 @@ const API = process.env.API_URL || "http://127.0.0.1:4010";
 const stamp = Date.now();
 const password = "local-regression-pass-1";
 
-async function call(path, { method = "GET", token, body } = {}) {
+async function call(path, { method = "GET", token, body, from } = {}) {
   const headers = {};
+  if (from) headers["x-forwarded-for"] = from;
   if (body) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(`${API}${path}`, {
@@ -145,4 +146,76 @@ test("publishing a paid template without a purchase is refused", async () => {
     body: { templateId: "shaadi", fields },
   });
   assert.equal(direct.status, 402);
+});
+
+async function liveInvite(label) {
+  const host = await call("/api/auth/signup", { method: "POST", body: { name: "QA Host", email: `qa.${label}.${stamp}@example.com`, password } });
+  assert.equal(host.status, 200);
+  const invite = await call("/api/invites", { method: "POST", token: host.payload.token, body: { templateId: "jasmine", fields } });
+  assert.equal(invite.status, 200);
+  const slug = invite.payload.code;
+  return {
+    token: host.payload.token,
+    slug,
+    id: invite.payload.id,
+    reply: (body, from) => call(`/api/invites/${slug}/greetings`, { method: "POST", body, from }),
+    rows: async () => (await call(`/api/invites/${slug}/greetings`, { token: host.payload.token })).payload,
+    open: async () => (await call(`/api/invites/${slug}`)).payload,
+  };
+}
+
+test("guest count, functions and details are saved for the host", async () => {
+  const invite = await liveInvite("fields");
+  assert.equal((await invite.reply({ name: "Old client", note: "2 guests", attending: true })).status, 200);
+  const sent = await invite.reply({ name: "Asha", note: "Joy", attending: true, guests: 3, functions: ["Haldi", "Sangeet"], details: "Dinner: Veg" });
+  assert.equal(sent.status, 200);
+  const rows = await invite.rows();
+  const asha = rows.find((row) => row.name === "Asha");
+  assert.deepEqual([asha.guests, asha.functions, asha.details, asha.kind, asha.approved], [3, ["Haldi", "Sangeet"], "Dinner: Veg", "reply", false]);
+  assert.equal(rows.find((row) => row.name === "Old client").guests, null);
+  assert.equal((await invite.reply({ name: "Asha", note: "", attending: false, guests: 3, functions: ["Haldi"], replyToken: sent.payload.replyToken })).status, 200);
+  const changed = (await invite.rows()).find((row) => row.name === "Asha");
+  assert.deepEqual([changed.attending, changed.guests, changed.functions, changed.details], [false, null, [], ""]);
+  assert.equal((await invite.reply({ name: "Too many", attending: true, guests: 21 })).status, 400);
+});
+
+test("a wish is kept but never counted as a reply", async () => {
+  const invite = await liveInvite("wish");
+  const reply = await invite.reply({ name: "Asha", note: "Coming", attending: true });
+  assert.equal((await invite.reply({ name: "Asha", note: "Bless you", attending: true, kind: "wish", replyToken: reply.payload.replyToken })).status, 200);
+  assert.equal((await invite.reply({ name: "Asha", note: " ", kind: "wish" })).status, 400);
+  const rows = await invite.rows();
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((row) => row.kind === "wish").attending, false);
+  const [listed] = (await call("/api/invites", { token: invite.token })).payload;
+  assert.deepEqual([listed.replies, listed.yes], [1, 1]);
+  const own = (await call(`/api/invites/record/${invite.id}`, { token: invite.token })).payload;
+  assert.deepEqual([own.replies, own.yes], [1, 1]);
+});
+
+test("guests see only the messages the host approved", async () => {
+  const invite = await liveInvite("private");
+  const sent = await invite.reply({ name: "Asha", note: "Private words", attending: false });
+  assert.deepEqual((await invite.open()).greetings, []);
+  const path = `/api/invites/${invite.slug}/greetings/${sent.payload.id}`;
+  const other = await liveInvite("stranger");
+  assert.equal((await call(path, { method: "PATCH", token: other.token, body: { approved: true } })).status, 404);
+  assert.equal((await call(path.replace(invite.slug, other.slug), { method: "PATCH", token: other.token, body: { approved: true } })).status, 404);
+  assert.equal((await call(path, { method: "PATCH", body: { approved: true } })).status, 401);
+  assert.equal((await call(`/api/invites/${invite.slug}/greetings/nope`, { method: "PATCH", token: invite.token, body: { approved: true } })).status, 404);
+  assert.deepEqual((await invite.open()).greetings, []);
+  assert.equal((await call(path, { method: "PATCH", token: invite.token, body: { approved: true } })).status, 200);
+  assert.deepEqual((await invite.open()).greetings, [{ name: "Asha", note: "Private words" }]);
+  await invite.reply({ name: "Asha", note: "Different words", attending: false, replyToken: sent.payload.replyToken });
+  assert.deepEqual((await invite.open()).greetings, []);
+});
+
+// These need the API started with TRUST_FORWARDED_ADDRESS=1.
+test("each guest has their own reply limit", async () => {
+  const invite = await liveInvite("limit");
+  const spread = await Promise.all(Array.from({ length: 70 }, (_, index) => invite.reply({ name: `Guest ${index}`, attending: true }, `203.0.113.${index + 1}`)));
+  assert.ok(spread.every((item) => item.status === 200));
+  const same = await Promise.all(Array.from({ length: 61 }, (_, index) => invite.reply({ name: `Loud ${index}`, attending: true }, "198.51.100.7")));
+  assert.equal(same.filter((item) => item.status === 200).length, 60);
+  assert.equal(same.filter((item) => item.status === 429).length, 1);
 });

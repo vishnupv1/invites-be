@@ -1,10 +1,11 @@
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import catalogSeedFile from "../infrastructure/catalog-seed.json" with { type: "json" };
 import { access, mkdir, writeFile } from "node:fs/promises";
+import { isValidObjectId } from "mongoose";
 import path from "node:path";
 import { promisify } from "node:util";
 import Razorpay from "razorpay";
-import { config } from "../config.js";
+import { OLD_ADMIN_PASSWORD, config } from "../config.js";
 import { AppError } from "../domain/errors.js";
 import { COMPLETED_TTL_MS, OPENING_TTL_MS, PENDING_UNPAID_MS, duplicatePurchaseOutcome, entitlementAllowsPublish, judgePaymentAccess, judgePaymentMatch, judgeRecovery, reusePendingAttempt, type AttemptStatus } from "./payment-decision.js";
 import { draftFieldsSchema, editorStateSchema, inviteFieldsSchema, type EditorState, type InviteFields } from "../domain/invite-fields.js";
@@ -61,6 +62,10 @@ function hostView(host: { id?: unknown; email: string; name: string }, token: st
 
 export async function ensureAdmin() {
   const email = config.adminEmail;
+  if (!config.adminPassword) {
+    console.warn("ADMIN_PASSWORD is not set, or is the old default. The admin account was left as it is. Set ADMIN_PASSWORD to log in with a password.");
+    return;
+  }
   const passwordHash = await hashPassword(config.adminPassword);
   const existing = await HostModel.findOne({ email });
   if (existing) {
@@ -203,6 +208,9 @@ export async function logIn(email: string, password: string) {
   if (!host.passwordHash) throw new AppError(401, "That account has no password. Continue with Google to log in.");
   const ok = await passwordMatches(password, host.passwordHash);
   if (!ok) throw new AppError(401, "That password doesn't match.");
+  if (isAdminEmail(host.email) && password === OLD_ADMIN_PASSWORD) {
+    throw new AppError(403, "This account still has the old default password. Set a new one before logging in.");
+  }
   const issued = issueToken();
   host.tokenHash = issued.tokenHash;
   await host.save();
@@ -242,12 +250,9 @@ export async function adminSummary(token: string | undefined) {
   const hostName = new Map(realHosts.map((item) => [String(item._id), { name: item.name, email: item.email }]));
   const realInvites = invites.filter((invite) => realIds.has(String(invite.hostId)));
   const realPurchases = purchases.filter((row) => realIds.has(String(row.hostId)));
-  const replyCounts = await Promise.all(
+  const countsByInvite = await Promise.all(
     realInvites.map(async (invite) => {
-      const [replies, yes] = await Promise.all([
-        GreetingModel.countDocuments({ inviteId: invite.id }),
-        GreetingModel.countDocuments({ inviteId: invite.id, attending: true }),
-      ]);
+      const [replies, yes] = await replyCounts(invite.id);
       return { replies, yes };
     }),
   );
@@ -271,8 +276,8 @@ export async function adminSummary(token: string | undefined) {
       templateId: invite.templateId,
       host: hostName.get(String(invite.hostId))?.name ?? "",
       date: invite.date,
-      replies: replyCounts[index]?.replies ?? 0,
-      yes: replyCounts[index]?.yes ?? 0,
+      replies: countsByInvite[index]?.replies ?? 0,
+      yes: countsByInvite[index]?.yes ?? 0,
       code: invite.slug,
     })),
     purchases: realPurchases.map((row) => ({
@@ -865,6 +870,12 @@ export async function recoverPendingPayment(token: string | undefined, attemptId
   };
 }
 
+/** Wishes are messages, not answers, so they never count as replies. */
+async function replyCounts(inviteId: unknown): Promise<[replies: number, yes: number]> {
+  const replies = { inviteId, kind: { $ne: "wish" } };
+  return Promise.all([GreetingModel.countDocuments(replies), GreetingModel.countDocuments({ ...replies, attending: true })]);
+}
+
 export async function createInvite(token: string | undefined, templateId: string, fields: InviteFields) {
   const host = await hostFromToken(token);
   await assertCanUse(host, templateId);
@@ -907,7 +918,7 @@ export async function saveInvite(
     invite.markModified("fields");
     invite.markModified("editor");
     await invite.save();
-    return toInvite(invite, await GreetingModel.countDocuments({ inviteId: invite.id }), await GreetingModel.countDocuments({ inviteId: invite.id, attending: true }));
+    return toInvite(invite, ...(await replyCounts(invite.id)));
   }
   const invite = await InviteModel.create({
     hostId: host.id,
@@ -927,7 +938,7 @@ export async function publishInvite(token: string | undefined, id: string) {
   const host = await hostFromToken(token);
   const invite = await InviteModel.findOne({ _id: id, hostId: host.id });
   if (!invite) throw new AppError(404, "Invitation not found.");
-  if (invite.status !== "draft") return toInvite(invite, await GreetingModel.countDocuments({ inviteId: invite.id }), await GreetingModel.countDocuments({ inviteId: invite.id, attending: true }));
+  if (invite.status !== "draft") return toInvite(invite, ...(await replyCounts(invite.id)));
   await assertCanUse(host, invite.templateId);
   const names = String(invite.fields?.names ?? "").trim();
   const date = String(invite.fields?.date ?? "").trim();
@@ -938,17 +949,14 @@ export async function publishInvite(token: string | undefined, id: string) {
   invite.names = names;
   invite.status = "live";
   await invite.save();
-  return toInvite(invite, await GreetingModel.countDocuments({ inviteId: invite.id }), await GreetingModel.countDocuments({ inviteId: invite.id, attending: true }));
+  return toInvite(invite, ...(await replyCounts(invite.id)));
 }
 
 export async function getOwnInvite(token: string | undefined, id: string) {
   const host = await hostFromToken(token);
   const invite = await InviteModel.findOne({ _id: id, hostId: host.id });
   if (!invite) throw new AppError(404, "Invitation not found.");
-  const [replies, yes] = await Promise.all([
-    GreetingModel.countDocuments({ inviteId: invite.id }),
-    GreetingModel.countDocuments({ inviteId: invite.id, attending: true }),
-  ]);
+  const [replies, yes] = await replyCounts(invite.id);
   return { ...toInvite(invite, replies, yes), fields: invite.fields, editor: invite.editor ?? null };
 }
 
@@ -966,10 +974,7 @@ export async function listInvites(token: string | undefined) {
   const invites = await InviteModel.find({ hostId: host.id }).sort({ createdAt: -1 });
   return Promise.all(
     invites.map(async (invite) => {
-      const [replies, yes] = await Promise.all([
-        GreetingModel.countDocuments({ inviteId: invite.id }),
-        GreetingModel.countDocuments({ inviteId: invite.id, attending: true }),
-      ]);
+      const [replies, yes] = await replyCounts(invite.id);
       return toInvite(invite, replies, yes);
     }),
   );
@@ -985,14 +990,30 @@ export async function listGreetings(token: string | undefined, slugValue: string
     name: row.name,
     note: row.note,
     attending: row.attending,
+    guests: row.guests ?? null,
+    functions: row.functions ?? [],
+    details: row.details ?? "",
+    kind: row.kind === "wish" ? "wish" : "reply",
+    approved: row.approved === true,
     at: row.createdAt?.toISOString() ?? "",
   }));
+}
+
+export async function approveGreeting(token: string | undefined, slugValue: string, greetingId: string, approved: boolean) {
+  const host = await hostFromToken(token);
+  const invite = await InviteModel.findOne({ slug: slugValue, hostId: host.id });
+  if (!invite) throw new AppError(404, "Invitation not found.");
+  const greeting = isValidObjectId(greetingId) ? await GreetingModel.findOne({ _id: greetingId, inviteId: invite.id }) : null;
+  if (!greeting) throw new AppError(404, "Message not found.");
+  greeting.approved = approved;
+  await greeting.save();
+  return { id: String(greeting._id), approved };
 }
 
 export async function getPublicInvite(slugValue: string) {
   const invite = await InviteModel.findOne({ slug: slugValue });
   if (!invite || invite.status === "draft") throw new AppError(404, "Invitation not found.");
-  const greetings = await GreetingModel.find({ inviteId: invite.id }).sort({ createdAt: -1 });
+  const greetings = await GreetingModel.find({ inviteId: invite.id, approved: true }).sort({ createdAt: -1 });
   const raw = invite.fields ? JSON.parse(JSON.stringify(invite.fields)) as Record<string, unknown> : {};
   delete raw.hostEmail;
   const editor = invite.editor as { swatch?: unknown } | null | undefined;
@@ -1003,35 +1024,51 @@ export async function getPublicInvite(slugValue: string) {
     swatch: typeof editor?.swatch === "string" ? editor.swatch : "",
     greetings: greetings
       .filter((row) => row.note.trim())
-      .map((row) => ({ name: row.name, note: row.note, attending: row.attending })),
+      .map((row) => ({ name: row.name, note: row.note })),
   };
 }
 
-export async function addGreeting(
-  slugValue: string,
-  input: { name: string; note: string; attending: boolean; replyToken?: string },
-) {
+type GreetingInput = {
+  name: string;
+  note: string;
+  attending: boolean;
+  guests?: number;
+  functions?: string[];
+  details?: string;
+  kind?: "reply" | "wish";
+  replyToken?: string;
+};
+
+export async function addGreeting(slugValue: string, input: GreetingInput) {
   const invite = await InviteModel.findOne({ slug: slugValue });
   if (!invite || invite.status === "draft") throw new AppError(404, "Invitation not found.");
-  const name = input.name.trim();
-  const note = input.note.trim();
+  const wish = input.kind === "wish";
+  const coming = !wish && input.attending;
+  const details = {
+    name: input.name.trim(),
+    note: input.note.trim(),
+    attending: coming,
+    guests: coming ? input.guests : undefined,
+    functions: coming && input.functions?.length ? input.functions : undefined,
+    details: coming ? input.details?.trim() || undefined : undefined,
+  };
+  if (wish && !details.note) throw new AppError(400, "Write a wish first.");
   const token = input.replyToken?.trim();
-  if (token) {
-    const existing = await GreetingModel.findOne({ inviteId: invite.id, replyTokenHash: hashToken(token) });
+  if (token && !wish) {
+    const existing = await GreetingModel.findOne({ inviteId: invite.id, replyTokenHash: hashToken(token), kind: { $ne: "wish" } });
     if (existing) {
-      existing.name = name;
-      existing.note = note;
-      existing.attending = input.attending;
+      // The host approved the earlier words, not these.
+      if (existing.name !== details.name || existing.note !== details.note) existing.approved = false;
+      existing.set(details);
       await existing.save();
       return { id: existing.id, name: existing.name, note: existing.note, attending: existing.attending, replyToken: token };
     }
   }
   const replyToken = randomBytes(18).toString("hex");
   const greeting = await GreetingModel.create({
+    ...details,
     inviteId: invite.id,
-    name,
-    note,
-    attending: input.attending,
+    kind: wish ? "wish" : "reply",
     replyTokenHash: hashToken(replyToken),
   });
   return { id: greeting.id, name: greeting.name, note: greeting.note, attending: greeting.attending, replyToken };

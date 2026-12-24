@@ -342,24 +342,35 @@ function wishWithoutDate(templateId: string, event?: unknown) {
   return templateId === "christmas" || templateId === "giftroom" || templateId === "cabin" || event === "christmas";
 }
 
-export async function ensureCatalog() {
-  const seed = catalogSeed();
+/** Two servers starting together can both try to insert the same row. The second try then updates it. */
+async function upsert(write: () => Promise<unknown>) {
+  try {
+    await write();
+  } catch (error) {
+    if (!isDuplicateKey(error)) throw error;
+    await write();
+  }
+}
+
+export async function ensureCatalog(seed = catalogSeed()) {
+  const contentHash = createHash("sha256").update(JSON.stringify([seed.events, seed.templates])).digest("hex");
   const revision = Number.isInteger(seed.revision) ? Number(seed.revision) : 0;
   const applied = await CatalogStateModel.findOne({ id: "catalog" }).lean();
   const appliedRevision = Number(applied?.revision ?? 0);
   if (applied && appliedRevision > revision) return;
+  if (applied && appliedRevision === revision && applied.contentHash === contentHash) return;
 
   for (const event of seed.events) {
-    await EventModel.updateOne({ id: event.id }, { $set: event }, { upsert: true });
+    await upsert(() => EventModel.updateOne({ id: event.id }, { $set: event }, { upsert: true }));
   }
   const ids = seed.templates.map((template) => template.id);
   for (const template of seed.templates) {
-    await TemplateModel.updateOne({ id: template.id }, { $set: template }, { upsert: true });
+    await upsert(() => TemplateModel.updateOne({ id: template.id }, { $set: template }, { upsert: true }));
   }
   if (!applied || revision > appliedRevision) {
     await TemplateModel.deleteMany({ id: { $nin: ids } });
-    await CatalogStateModel.updateOne({ id: "catalog" }, { $set: { revision } }, { upsert: true });
   }
+  await upsert(() => CatalogStateModel.updateOne({ id: "catalog" }, { $set: { revision, contentHash } }, { upsert: true }));
 }
 
 function publicEvent(row: { id: string; label: string; cardLabel: string; detailLabel?: string; namesLabel?: string; hostsLabel?: string; titleLabel?: string }) {
@@ -406,9 +417,9 @@ export async function getCatalogTemplate(id: string) {
 }
 
 export async function ensureCoupons() {
-  await CouponModel.updateOne({ code: "WELCOME26" }, { $set: { active: true, percent: 100 } }, { upsert: true });
-  await CouponModel.updateOne({ code: "WELCOME27" }, { $set: { active: true, percent: 100 } }, { upsert: true });
-  await CouponModel.updateOne({ code: "ADITYA50" }, { $set: { active: true, percent: 50 } }, { upsert: true });
+  await upsert(() => CouponModel.updateOne({ code: "WELCOME26" }, { $set: { active: true, percent: 100 } }, { upsert: true }));
+  await upsert(() => CouponModel.updateOne({ code: "WELCOME27" }, { $set: { active: true, percent: 100 } }, { upsert: true }));
+  await upsert(() => CouponModel.updateOne({ code: "ADITYA50" }, { $set: { active: true, percent: 50 } }, { upsert: true }));
 }
 
 function discountPercent(value: unknown) {
@@ -914,7 +925,11 @@ export async function saveInvite(
     invite.title = parsed.title;
     invite.date = parsed.date || invite.date || "";
     invite.fields = parsed;
-    if (editor) invite.editor = editor;
+    if (editor) {
+      // A page opened before sections kept their content does not send it. Keep what is already saved.
+      const before = (invite.editor as EditorState | null | undefined)?.hidden;
+      invite.editor = editor.hidden || !before ? editor : { ...editor, hidden: before };
+    }
     invite.markModified("fields");
     invite.markModified("editor");
     await invite.save();
@@ -1126,6 +1141,7 @@ function toInvite(
     title: string;
     date: string;
     createdAt?: Date;
+    updatedAt?: Date;
     status?: string;
     fields?: {
       photos?: string[];
@@ -1149,6 +1165,7 @@ function toInvite(
     title: invite.title,
     date: invite.date,
     createdAt: invite.createdAt?.toISOString() ?? new Date().toISOString(),
+    updatedAt: (invite.updatedAt ?? invite.createdAt)?.toISOString() ?? "",
     replies,
     yes,
     event: invite.fields?.event ?? "",

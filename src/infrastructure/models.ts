@@ -129,6 +129,7 @@ const CatalogStateSchema = new Schema(
   {
     id: { type: String, required: true, unique: true },
     revision: { type: Number, required: true },
+    contentHash: { type: String, default: "" },
   },
   { timestamps: true },
 );

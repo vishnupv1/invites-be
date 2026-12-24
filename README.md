@@ -24,4 +24,6 @@ Run these against a local MongoDB only. `src/config.ts` reads `.env`, so set bot
 TRUST_FORWARDED_ADDRESS=1 npm start
 node --test test/regression.test.mjs
 TEST_MONGO_URL=mongodb://127.0.0.1:27017 node --test test/admin-password.test.mjs
+node --import tsx --test test/serverless.test.mjs
+TEST_MONGO_URL=mongodb://127.0.0.1:27017 node --import tsx --test test/catalog.test.mjs
 ```

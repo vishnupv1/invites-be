@@ -34,11 +34,25 @@ export const draftFieldsSchema = inviteFieldsSchema.extend({
   date: z.string().max(20).default(""),
 });
 
+/** What a host typed in a section that is switched off. Only the host ever gets this back. */
+const hiddenFieldsSchema = z
+  .object({
+    dress: z.string().max(500),
+    message: z.string().max(2000),
+    audio: z.string().max(300),
+    photos: z.array(z.string().max(300)).max(16),
+    receptionTime: z.string().max(500),
+    receptionVenue: z.string().max(500),
+    receptionAddress: z.string().max(500),
+  })
+  .partial();
+
 export const editorStateSchema = z
   .object({
     swatch: z.string().max(40).default(""),
     receptionOn: z.boolean().default(false),
     sections: z.array(z.object({ id: z.string().max(40), on: z.boolean() })).max(40).default([]),
+    hidden: hiddenFieldsSchema,
   })
   .partial();
 

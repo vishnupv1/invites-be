@@ -219,3 +219,28 @@ test("each guest has their own reply limit", async () => {
   assert.equal(same.filter((item) => item.status === 200).length, 60);
   assert.equal(same.filter((item) => item.status === 429).length, 1);
 });
+
+test("content of a section that is off stays with the host and never reaches guests", async () => {
+  const invite = await liveInvite("hidden");
+  const path = `/api/invites/record/${invite.id}`;
+  const hidden = { dress: "Secret silk", message: "Secret words", photos: ["/media/secret.jpg"], receptionVenue: "Secret hall" };
+  const off = { swatch: "ivory", receptionOn: false, sections: [{ id: "dress", on: false }], hidden };
+  const shown = { ...fields, dress: "", message: "", photos: [] };
+  assert.equal((await call(path, { method: "PUT", token: invite.token, body: { templateId: "jasmine", fields: shown, editor: off } })).status, 200);
+  const own = (await call(path, { token: invite.token })).payload;
+  assert.deepEqual(own.editor.hidden, hidden);
+  assert.ok(Date.parse(own.updatedAt) >= Date.parse(own.createdAt));
+  for (const payload of [await invite.open(), (await call("/api/invites", { token: invite.token })).payload]) {
+    assert.doesNotMatch(JSON.stringify(payload), /secret/i);
+  }
+
+  // A page opened before this version saves without the hidden part.
+  const { hidden: _left, ...old } = off;
+  assert.equal((await call(path, { method: "PUT", token: invite.token, body: { templateId: "jasmine", fields: shown, editor: old } })).status, 200);
+  assert.deepEqual((await call(path, { token: invite.token })).payload.editor.hidden, hidden);
+
+  const back = { ...off, sections: [{ id: "dress", on: true }], hidden: {} };
+  assert.equal((await call(path, { method: "PUT", token: invite.token, body: { templateId: "jasmine", fields: { ...shown, dress: "Silk" }, editor: back } })).status, 200);
+  assert.equal((await invite.open()).fields.dress, "Silk");
+  assert.deepEqual((await call(path, { token: invite.token })).payload.editor.hidden ?? {}, {});
+});

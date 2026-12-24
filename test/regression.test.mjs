@@ -70,6 +70,23 @@ test("a password account cannot be opened from email alone", async () => {
   assert.equal(session.payload.email, email);
 });
 
+test("sign-up cannot take over an account without a password", async () => {
+  const email = `qa.takeover.${stamp}@example.com`;
+  const owner = await call("/api/session", { method: "POST", body: { email, name: "Owner" } });
+  assert.equal(owner.status, 200);
+  const stolen = await call("/api/auth/signup", { method: "POST", body: { name: "Other", email, password } });
+  assert.equal(stolen.status, 409);
+  const still = await call("/api/session", { token: owner.payload.token });
+  assert.equal(still.status, 200);
+  const other = await call("/api/session", { method: "POST", body: { email: `qa.other.${stamp}@example.com`, name: "Other" } });
+  const crossed = await call("/api/auth/signup", { method: "POST", token: other.payload.token, body: { name: "Other", email, password } });
+  assert.equal(crossed.status, 409);
+  const added = await call("/api/auth/signup", { method: "POST", token: owner.payload.token, body: { name: "Owner", email, password } });
+  assert.equal(added.status, 200);
+  const login = await call("/api/auth/login", { method: "POST", body: { email, password } });
+  assert.equal(login.status, 200);
+});
+
 test("changing an RSVP updates the same reply", async () => {
   const email = `qa.rsvp.${stamp}@example.com`;
   const created = await call("/api/auth/signup", {
@@ -80,7 +97,7 @@ test("changing an RSVP updates the same reply", async () => {
   const invite = await call("/api/invites", {
     method: "POST",
     token: created.payload.token,
-    body: { templateId: "gazal", fields },
+    body: { templateId: "jasmine", fields },
   });
   assert.equal(invite.status, 200);
   const slug = invite.payload.code || invite.payload.slug;

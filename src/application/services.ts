@@ -84,7 +84,7 @@ function isDuplicateKey(error: unknown) {
 export async function openSession(email: string, name: string) {
   const normalized = email.trim().toLowerCase();
   const existing = await HostModel.findOne({ email: normalized });
-  if (existing) throw new AppError(401, "Log in to use that email.");
+  if (existing || isAdminEmail(normalized)) throw new AppError(401, "Log in to use that email.");
   const issued = issueToken();
   try {
     const host = await HostModel.create({
@@ -165,14 +165,17 @@ export async function signInWithGoogle(code: string, redirectUri: string) {
   return { ...hostView(host, issued.token), created: true };
 }
 
-export async function signUp(name: string, email: string, password: string) {
+const EMAIL_TAKEN = "An account with that email already exists. Log in or continue with Google.";
+
+export async function signUp(name: string, email: string, password: string, token?: string) {
   const normalized = email.trim().toLowerCase();
+  const existing = await HostModel.findOne({ email: normalized });
+  // Sign-up does not prove who owns an email. An account without a password can only get one from its own session.
+  const ownSession = Boolean(existing && token && existing.tokenHash === hashToken(token));
+  if (existing && (existing.passwordHash || !ownSession)) throw new AppError(409, EMAIL_TAKEN);
+  if (!existing && isAdminEmail(normalized)) throw new AppError(403, "Continue with Google to use that email.");
   const passwordHash = await hashPassword(password);
   const issued = issueToken();
-  const existing = await HostModel.findOne({ email: normalized });
-  if (existing?.passwordHash) {
-    throw new AppError(409, "An account with that email already exists. Log in instead.");
-  }
   if (existing) {
     existing.name = name.trim() || existing.name;
     existing.passwordHash = passwordHash;
@@ -180,18 +183,24 @@ export async function signUp(name: string, email: string, password: string) {
     await existing.save();
     return hostView(existing, issued.token);
   }
-  const host = await HostModel.create({
-    email: normalized,
-    name: name.trim() || "Host",
-    passwordHash,
-    tokenHash: issued.tokenHash,
-  });
-  return hostView(host, issued.token);
+  try {
+    const host = await HostModel.create({
+      email: normalized,
+      name: name.trim() || "Host",
+      passwordHash,
+      tokenHash: issued.tokenHash,
+    });
+    return hostView(host, issued.token);
+  } catch (error) {
+    if (isDuplicateKey(error)) throw new AppError(409, EMAIL_TAKEN);
+    throw error;
+  }
 }
 
 export async function logIn(email: string, password: string) {
   const host = await HostModel.findOne({ email: email.trim().toLowerCase() });
-  if (!host?.passwordHash) throw new AppError(401, "No account for that email. Create one to continue.");
+  if (!host) throw new AppError(401, "No account for that email. Create one to continue.");
+  if (!host.passwordHash) throw new AppError(401, "That account has no password. Continue with Google to log in.");
   const ok = await passwordMatches(password, host.passwordHash);
   if (!ok) throw new AppError(401, "That password doesn't match.");
   const issued = issueToken();
@@ -650,12 +659,7 @@ export async function purchaseTemplate(
   const host = await hostFromToken(token);
   const template = await getCatalogTemplate(templateId);
   if (!template) throw new AppError(404, "Unknown template.");
-  // Prices are paused. Unlock the design without a charge.
-  void host;
-  void coupon;
-  void payment;
-  return { templateId, owned: true };
-  /* if (template.free) return { templateId, owned: true };
+  if (template.free) return { templateId, owned: true };
   let verified: { code: string; percent: number } | null = null;
   let trustCapturedAmount = false;
   if (coupon?.trim()) {
@@ -696,7 +700,6 @@ export async function purchaseTemplate(
     payment?.razorpay_order_id,
     payment?.razorpay_payment_id,
   );
-  */
 }
 
 export async function listPurchases(token: string | undefined) {
@@ -717,17 +720,14 @@ export async function listPurchaseReceipts(token: string | undefined) {
   }));
 }
 
-async function assertCanUse(host: { email: string }, templateId: string) {
+async function assertCanUse(host: { id?: unknown; email: string }, templateId: string) {
   const template = await getCatalogTemplate(templateId);
   if (!template) throw new AppError(404, "Unknown template.");
   // Admin accounts publish without a purchase so a design can be tested.
   if (isAdminEmail(host.email)) return;
-  // Prices are paused. Publishing does not require a purchase.
-  void entitlementAllowsPublish;
-  return;
-  // if (template.free) return;
-  // const owned = await PurchaseModel.exists({ hostId, templateId });
-  // if (!entitlementAllowsPublish(Boolean(owned))) throw new AppError(402, "Pay for this template before publishing.");
+  if (template.free) return;
+  const owned = await PurchaseModel.exists({ hostId: host.id, templateId });
+  if (!entitlementAllowsPublish(Boolean(owned))) throw new AppError(402, "Pay for this template before publishing.");
 }
 
 export async function listPendingPayments(token: string | undefined, templateId: string) {
@@ -867,7 +867,7 @@ export async function recoverPendingPayment(token: string | undefined, attemptId
 
 export async function createInvite(token: string | undefined, templateId: string, fields: InviteFields) {
   const host = await hostFromToken(token);
-  await assertCanUse(host.id, templateId);
+  await assertCanUse(host, templateId);
   const parsed = inviteFieldsSchema.parse(fields);
   if (!wishWithoutDate(templateId, parsed.event) && parsed.date.trim().length < 8) {
     throw new AppError(400, "Add the names and a date before publishing.");

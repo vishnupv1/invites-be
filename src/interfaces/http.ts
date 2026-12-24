@@ -106,7 +106,7 @@ export function buildServer() {
         password: z.string().min(8).max(200),
       })
       .parse(request.body);
-    return signUp(body.name, body.email, body.password);
+    return signUp(body.name, body.email, body.password, bearer(request.headers.authorization));
   });
 
   app.post("/api/auth/login", async (request) => {
